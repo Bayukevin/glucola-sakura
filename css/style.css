@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@font-face {
+  font-family: "Bellina";
+  src: url("../assets/font/Bellina-Bold.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.bellina{
+    font-family: "Bellina";
+    font-weight: 400;
+    font-style: normal;
+}
+
+.bellina-bold{
+    font-family: "Bellina";
+    font-weight: 600;
+    font-style: normal;
+}
+
+.poppins {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.glass-effect {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    /* Figma Fill: #D9D9D9 20% */
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.32) 0%,
+        rgba(217, 217, 217, 0.20) 45%,
+        rgba(217, 217, 217, 0.14) 70%,
+        rgba(255, 255, 255, 0.18) 100%
+    );
+
+    /* Frost */
+    -webkit-backdrop-filter:
+        blur(14px)
+        saturate(130%);
+
+    backdrop-filter:
+        blur(14px)
+        saturate(130%);
+
+    /* Refraction */
+    border: 1px solid rgba(255, 255, 255, 0.45);
+
+    /* Depth */
+    box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.60),
+        inset -1px -1px 0 rgba(255, 255, 255, 0.12),
+        0 10px 30px rgba(76, 25, 49, 0.10),
+        0 20px 60px rgba(76, 25, 49, 0.08);
+}
+
+
+/* Cahaya dari arah -45° */
+.glass-effect::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.48) 0%,
+        rgba(255, 255, 255, 0.18) 20%,
+        rgba(255, 255, 255, 0.04) 45%,
+        transparent 65%
+    );
+}
+
+
+/* Efek refraction / highlight kaca */
+.glass-effect::after {
+    content: "";
+    position: absolute;
+
+    left: 8%;
+    right: 8%;
+    bottom: 0;
+
+    height: 1px;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.65),
+        transparent
+    );
+}
