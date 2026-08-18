@@ -101,3 +101,7 @@
         transparent
     );
 }
+
+.lang-hidden {
+    display: none !important;
+}
